@@ -1,0 +1,40 @@
+# Test profile: in-memory H2 database, no Flyway. Used by unit/integration tests
+# so the suite never depends on a locally running MySQL server.
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:zeno_test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: root
+    password: smile
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+  flyway:
+    enabled: false
+
+app:
+  jwt:
+    # Deterministic, test-only value. Never used outside the test profile.
+    secret: zeno-test-only-jwt-signing-key-0123456789abcdef0123456789abcdef
+    issuer: zeno
+    access-token-expiration-minutes: 30
+  security:
+    # Low work factor keeps the test suite fast (production default is 12).
+    bcrypt-strength: 4
+  rate-limit:
+    # Disabled for general tests; RateLimitIntegrationTest enables it explicitly.
+    enabled: false
+  storage:
+    # Test-only storage in the OS temp directory. Keeping it outside synced
+    # folders (such as OneDrive) avoids transient directory locks on Windows
+    # that can make delete/cleanup assertions flaky.
+    root: ${java.io.tmpdir}/zeno-test-storage/sites
+    staging-root: ${java.io.tmpdir}/zeno-test-storage/tmp
+    max-upload-size: 10MB
+    max-extracted-size: 50MB
+    max-file-count: 500
+    max-archive-depth: 10

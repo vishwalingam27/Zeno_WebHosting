@@ -1,0 +1,94 @@
+# Project Zeno - backend configuration.
+# Every value that may change between environments can be overridden with an
+# environment variable. See the repository root .env.example for the full list.
+
+spring:
+  application:
+    name: zeno-backend
+
+  config:
+    # Local development convenience: KEY=VALUE pairs are read from a git-ignored
+    # .env file (in the backend directory or the repository root). Missing files
+    # are ignored, and real environment variables always take precedence.
+    import:
+      - optional:file:./.env[.properties]
+      - optional:file:../.env[.properties]
+
+  datasource:
+    url: jdbc:mysql://${ZENO_DB_HOST:localhost}:${ZENO_DB_PORT:3306}/${ZENO_DB_NAME:zeno_db}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${ZENO_DB_USERNAME:zeno}
+    password: ${ZENO_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: zeno-hikari
+      maximum-pool-size: ${ZENO_DB_POOL_SIZE:10}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway owns the schema. Hibernate only verifies that entities match it.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: ${ZENO_MAX_UPLOAD_SIZE:10MB}
+      # Slightly above the file limit so multipart metadata fields of a
+      # maximum-size archive do not cause a premature rejection.
+      max-request-size: ${ZENO_MAX_UPLOAD_REQUEST_SIZE:12MB}
+
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${ZENO_SERVER_PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+    include-exception: false
+
+app:
+  frontend-url: ${ZENO_FRONTEND_URL:http://localhost:5173}
+
+  cors:
+    allowed-origins: ${ZENO_CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
+  jwt:
+    # No default on purpose: the application refuses to start without a real secret.
+    secret: ${ZENO_JWT_SECRET:}
+    issuer: ${ZENO_JWT_ISSUER:zeno}
+    access-token-expiration-minutes: ${ZENO_JWT_EXPIRATION_MINUTES:30}
+
+  security:
+    # BCrypt work factor. 12 is a strong production default; tests use 4.
+    bcrypt-strength: ${ZENO_BCRYPT_STRENGTH:12}
+
+  storage:
+    root: ${ZENO_STORAGE_ROOT:./storage/sites}
+    staging-root: ${ZENO_STAGING_ROOT:./storage/tmp}
+    max-upload-size: ${ZENO_MAX_UPLOAD_SIZE:10MB}
+    max-extracted-size: ${ZENO_MAX_EXTRACTED_SIZE:50MB}
+    max-file-count: ${ZENO_MAX_FILE_COUNT:500}
+    max-archive-depth: ${ZENO_MAX_ARCHIVE_DEPTH:10}
+
+  hosting:
+    # Content-Security-Policy sent with every hosted file. In production the
+    # sites should additionally be served from an isolated origin.
+    csp: "${ZENO_HOSTED_CSP:default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'}"
+
+  rate-limit:
+    enabled: ${ZENO_RATE_LIMIT_ENABLED:true}
+    auth-requests-per-minute: ${ZENO_RATE_LIMIT_AUTH_PER_MINUTE:10}
+    upload-requests-per-minute: ${ZENO_RATE_LIMIT_UPLOAD_PER_MINUTE:5}
