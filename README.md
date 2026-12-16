@@ -1,6 +1,6 @@
 Project Zeno - Static Website Hosting Platform
 Project Zeno is a full-stack web application that lets registered users upload a static website as a ZIP archive and publish it at a unique URL:
-http://localhost:8080/sites/{username}/{project-slug}/
+http://localhost:8080
 Backend: Java 21 (built with --release 21), Spring Boot 3.5.16, Spring Web, Spring Security, Spring Data JPA, Hibernate, Flyway, JWT (JJWT 0.13.0), MySQL 8, Bean Validation, Commons Compress, JUnit 5, Mockito, H2 (tests)
 Frontend: React 19, Vite, Tailwind CSS 4, React Router, Axios, React Hook Form, Lucide React, Vitest + Testing Library, ESLint
 Current status: Phases 1-12 complete. Authentication, website management, ZIP upload and validation, safe extraction, asynchronous deployment pipeline, static hosting, the full React UI, automated tests and documentation are implemented. Backend: 115 tests passing; frontend: 83 tests passing across 13 files, ESLint clean, production build succeeds. See PROJECT_PROGRESS.md for the phase-by-phase checklist.
