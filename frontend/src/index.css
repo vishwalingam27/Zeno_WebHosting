@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/*
+ * Project Zeno design tokens — yellow & black theme.
+ * Minimalist black canvas, charcoal surfaces, near-white text and yellow accents.
+ *
+ * Component classes were originally authored with Tailwind's blue/slate
+ * palette names. The palette scales below remap those names to the yellow and
+ * black theme (with dark-tuned success/error colours), so every component
+ * follows one palette through its existing utility classes.
+ */
+@theme {
+  --color-zeno-bg: #0a0a0a;
+  --color-zeno-surface: #141414;
+  --color-zeno-ink: #fafafa;
+  --color-zeno-muted: #b0aa8a;
+  --color-zeno-border: #2b2a21;
+  --color-zeno-accent: #facc15;
+  --color-zeno-accent-hover: #eab308;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  /* "blue" utilities render as the yellow accent (tints -> yellow -> pale hover) */
+  --color-blue-50: #231f0a;
+  --color-blue-100: #3a3211;
+  --color-blue-200: #5d4e17;
+  --color-blue-300: #fde047;
+  --color-blue-400: #facc15;
+  --color-blue-500: #facc15;
+  --color-blue-600: #facc15;
+  --color-blue-700: #eab308;
+  --color-blue-800: #fef08a;
+  --color-blue-900: #fef3c7;
+  --color-blue-950: #fefce8;
+
+  /* "slate" utilities render as warm black surfaces and cream-tinted text */
+  --color-slate-50: #17170f;
+  --color-slate-100: #201f15;
+  --color-slate-200: #302e20;
+  --color-slate-300: #8d8769;
+  --color-slate-400: #989278;
+  --color-slate-500: #b0aa8a;
+  --color-slate-600: #c7c09d;
+  --color-slate-700: #ded8b8;
+  --color-slate-800: #efebd2;
+  --color-slate-900: #050505;
+  --color-slate-950: #000000;
+
+  /* "emerald" utilities render as bright green tuned for dark surfaces */
+  --color-emerald-50: #0e2418;
+  --color-emerald-100: #153524;
+  --color-emerald-200: #1f5137;
+  --color-emerald-300: #2f7350;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #4ade80;
+  --color-emerald-700: #86efac;
+  --color-emerald-800: #bbf7d0;
+  --color-emerald-900: #dcfce7;
+
+  /* "red" utilities render as bright coral tuned for dark surfaces */
+  --color-red-50: #2a1114;
+  --color-red-100: #40181d;
+  --color-red-200: #61242c;
+  --color-red-300: #82303a;
+  --color-red-400: #ef4444;
+  --color-red-500: #f87171;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-red-900: #fee2e2;
+  --color-red-950: #450a0a;
+
+  /* "amber" utilities render as dark-tuned warning tones */
+  --color-amber-50: #251e0a;
+  --color-amber-100: #3a2f10;
+  --color-amber-200: #5c4a15;
+  --color-amber-600: #fbbf24;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-zeno-bg);
+    color: var(--color-zeno-ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--color-zeno-accent);
+    color: #000000;
+  }
+}
